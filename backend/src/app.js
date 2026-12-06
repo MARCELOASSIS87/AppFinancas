@@ -7,6 +7,7 @@ const transactionRoutes = require('./routes/transactions');
 const categoryRoutes = require('./routes/categories');
 const recurringRoutes = require('./routes/recurring');
 const ridesRoutes = require('./routes/rides');
+const weightsRoutes = require('./routes/weights');
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/recurring', recurringRoutes);
 app.use('/api/rides', ridesRoutes);
+app.use('/api/weights', weightsRoutes);
 
 const PORT = process.env.PORT || 3000;
 

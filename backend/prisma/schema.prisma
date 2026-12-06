@@ -14,6 +14,7 @@ model User {
   createdAt             DateTime               @default(now())
   transactions          Transaction[]
   recurringTransactions RecurringTransaction[]
+  weightEntries         WeightEntry[]
 }
 
 model Category {
@@ -67,4 +68,19 @@ model Ride {
   route     String?  // trajeto especial, ex: "Casa - Josi - Ataíde" (só quando type=especial)
   value     Decimal  @db.Decimal(10, 2) // 10, 15, 20 ou 0 conforme regras
   createdAt DateTime @default(now())
+}
+
+model WeightEntry {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       DateTime // dia civil em America/Sao_Paulo, gravado à meia-noite UTC (mesmo padrão do Ride)
+  measuredAt DateTime // instante exato da pesagem, em UTC
+  weightKg   Decimal  @db.Decimal(5, 1) // ex.: 72.4
+  note       String?  @db.VarChar(255)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId, measuredAt])
 }
