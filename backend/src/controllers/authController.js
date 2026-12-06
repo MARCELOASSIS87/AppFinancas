@@ -3,6 +3,9 @@ const jwt = require('jsonwebtoken');
 const prisma = require('../lib/prisma');
 
 async function register(req, res) {
+  // Cadastro público fica desligado em produção: só com ALLOW_REGISTER=true no ambiente.
+  if (process.env.ALLOW_REGISTER !== 'true') return res.status(404).json({ error: 'Not found' });
+
   const { name, email, password } = req.body;
 
   const existing = await prisma.user.findUnique({ where: { email } });
